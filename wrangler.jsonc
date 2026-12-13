@@ -1,0 +1,23 @@
+{
+  // A NEW Worker, separate from the live "summit-asphalt-worker".
+  // The live site is untouched until summit-asphalt.com is moved over to this one.
+  "name": "summit-asphalt-v2",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-05-22",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    // Where leads are emailed. Change here or override in the Cloudflare dashboard.
+    "LEAD_TO_EMAIL": "info@summit-asphalt.com",
+    // Sender. onboarding@resend.dev works with no DNS changes, but only delivers
+    // to the email address on your Resend account. See README.
+    "LEAD_FROM_EMAIL": "Summit Asphalt Website <onboarding@resend.dev>"
+  }
+  // Secrets (set in Cloudflare dashboard > Worker > Settings > Variables and Secrets):
+  //   RESEND_API_KEY   required for email
+  //   TRELLO_KEY, TRELLO_TOKEN, TRELLO_LIST_ID   optional, turns each lead into a Trello card
+}

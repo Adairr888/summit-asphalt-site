@@ -1,0 +1,136 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+}
+
+const { title, description, image = '/images/og.jpg' } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const nav = [
+  { href: '/services', label: 'Services' },
+  { href: '/#results', label: 'Our work' },
+  { href: '/about', label: 'About' },
+  { href: '/quiz', label: 'Quiz' },
+  { href: '/contact', label: 'Contact' },
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  name: 'Summit Asphalt LLC',
+  url: 'https://summit-asphalt.com',
+  telephone: '+1-541-246-0739',
+  email: 'info@summit-asphalt.com',
+  image: 'https://summit-asphalt.com/images/og.jpg',
+  logo: 'https://summit-asphalt.com/images/logo.png',
+  areaServed: 'Western Oregon',
+  address: { '@type': 'PostalAddress', addressLocality: 'Pleasant Hill', addressRegion: 'OR', addressCountry: 'US' },
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '07:00', closes: '18:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '08:00', closes: '14:00' },
+  ],
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <meta name="theme-color" content="#2a211b" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL(image, Astro.site)} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/" aria-label="Summit Asphalt home">
+        <img src="/images/logo.png" alt="Summit Asphalt, CCB #257661" width="96" height="96" />
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        {nav.map((n) => (
+          <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>
+        ))}
+      </nav>
+      <div class="header-cta">
+        <a class="header-phone" href="tel:5412460739">541-246-0739</a>
+        <a class="btn btn-clay" href="/contact">Free estimate</a>
+        <button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <img src="/images/logo.png" alt="" width="96" height="96" loading="lazy" />
+          <p><strong style="color:#efebe2">Summit Asphalt LLC</strong></p>
+          <p>Oregon CCB #257661</p>
+          <p>Licensed, bonded and insured</p>
+        </div>
+        <div>
+          <h3>Services</h3>
+          <ul>
+            <li><a href="/services#paving">Asphalt paving</a></li>
+            <li><a href="/services#chip-sealing">Chip seal</a></li>
+            <li><a href="/services#seal-coating">Seal coating</a></li>
+            <li><a href="/services#crack-filling">Crack filling</a></li>
+            <li><a href="/services#patching">Patching and repairs</a></li>
+            <li><a href="/services#gravel-conversion">Gravel, millings and grading</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="tel:5412460739">541-246-0739</a></li>
+            <li><a href="mailto:info@summit-asphalt.com">info@summit-asphalt.com</a></li>
+            <li>Mon–Fri 7am–6pm · Sat 8am–2pm</li>
+            <li>Serving Western Oregon</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Get started</h3>
+          <ul>
+            <li><a href="/contact">Request a free estimate</a></li>
+            <li><a href="/quiz">Take the 60-second quiz</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-legal">
+        <span>© {new Date().getFullYear()} Summit Asphalt LLC. All rights reserved.</span>
+        <a href="/privacy">Privacy policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.querySelector('.menu-btn');
+    const nav = document.getElementById('main-nav');
+    btn?.addEventListener('click', () => {
+      const open = nav?.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(!!open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+  </script>
+</body>
+</html>

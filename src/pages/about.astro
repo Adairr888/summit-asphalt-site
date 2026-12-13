@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+
+const values = [
+  ['Standard', 'Lead by example and set the bar on every job.'],
+  ['Operate', 'Be surgical with every tool and every machine.'],
+  ['Speed', 'Every job flow is designed around efficiency.'],
+  ['Ownership', 'Everyone owns their work, start to finish.'],
+  ['Improve', 'Better systems and better techniques, every day.'],
+];
+---
+<Base
+  title="About | Summit Asphalt"
+  description="Summit Asphalt LLC is a licensed and insured Oregon paving contractor (CCB #257661) serving homes, ranches and businesses across Western Oregon."
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">About Summit</p>
+      <h1>Oregon owned. Built on a standard.</h1>
+      <p>Summit Asphalt LLC is a licensed and insured paving contractor based in Pleasant Hill, serving homes, ranches and businesses across Western Oregon.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="pair">
+        <img src="/images/grade-crew.webp" alt="Summit crew grading a base" loading="lazy" />
+        <img src="/images/paver1.webp" alt="Summit crew paving" loading="lazy" />
+      </div>
+      <div>
+        <h2 class="section-title">One point of contact, start to finish</h2>
+        <p class="lede" style="margin-bottom:16px">You deal with Summit from the first walk-through to the final inspection. We put the right crew and equipment on your job based on its size and scope, and we stand behind the finished work.</p>
+        <p class="lede">Every quote is written and clear, every job gets a proper base, and every finished surface is backed by our workmanship warranty.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-deep">
+    <div class="wrap">
+      <h2 class="section-title" style="margin-bottom:32px">Our five values</h2>
+      <div class="values">
+        {values.map(([v, d]) => <div class="value"><b>{v}</b><span>{d}</span></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="wrap">
+      <h2 class="section-title">Licensed, bonded and insured</h2>
+      <p class="lede" style="margin-bottom:0">Oregon Construction Contractors Board license <strong>#257661</strong>. You can verify our license any time at <a href="https://search.ccb.state.or.us/search/" style="color:#a4552b">the CCB website</a>.</p>
+    </div>
+  </section>
+
+  <section class="section section-clay cta">
+    <div class="wrap">
+      <div class="cta-copy">
+        <h2>Let's look at your project</h2>
+        <p>Free on-site estimates across Western Oregon.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-bark" href="/contact">Get a free estimate</a>
+        <a class="btn btn-ghost" href="tel:5412460739">541-246-0739</a>
+      </div>
+    </div>
+  </section>
+</Base>

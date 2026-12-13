@@ -1,0 +1,128 @@
+---
+import Base from '../layouts/Base.astro';
+
+const services = [
+  { href: '/services#paving', img: 'paver2', alt: 'Paver laying asphalt', title: 'Asphalt paving', sub: 'Driveways, lots, private roads' },
+  { href: '/services#seal-coating', img: 'seal', alt: 'Crew seal coating a driveway', title: 'Seal coating', sub: 'Protect and restore the black' },
+  { href: '/services#crack-filling', img: 'crackfill', alt: 'Hot crack filling', title: 'Crack filling', sub: 'Stop water before it spreads' },
+  { href: '/services#patching', img: 'patch', alt: 'Plate compactor on an asphalt patch', title: 'Patching and potholes', sub: 'Cut, fill and compact' },
+];
+const values = [
+  ['Standard', 'Lead by example'],
+  ['Operate', 'Surgical with every tool'],
+  ['Speed', 'Every job flow is designed around efficiency'],
+  ['Ownership', 'Everyone owns their work'],
+  ['Improve', 'Better every day'],
+];
+// Add real Google reviews here (with permission). The section hides itself while this is empty.
+const reviews: { text: string; name: string; town?: string }[] = [];
+---
+<Base
+  title="Summit Asphalt | Oregon Asphalt Paving, Chip Seal and Seal Coating"
+  description="Asphalt paving, chip seal, seal coating, crack filling and patching for Oregon driveways, ranch roads and businesses. Licensed and insured, CCB #257661. Free estimates."
+>
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Oregon paving contractor · CCB #257661</p>
+        <h1>One call. The right crew for every job.</h1>
+        <p class="hero-sub">From a single driveway to a full private road, Summit runs your project start to finish and matches the right crew and equipment to the size of the job. One point of contact, one clear price, one warranty.</p>
+        <div class="btn-row">
+          <a class="btn btn-clay" href="/contact">Get a free estimate</a>
+          <a class="btn btn-ghost" href="tel:5412460739">541-246-0739</a>
+        </div>
+      </div>
+      <div class="hero-photos">
+        <img class="tall" src="/images/paver1.webp" alt="Summit crew paving with a LeeBoy paver fed by a dump truck" width="540" height="960" fetchpriority="high" />
+        <img src="/images/roller.webp" alt="Summit operator on the roller" width="1050" height="1400" />
+        <img src="/images/cat1.webp" alt="CAT track loader on a paving job" width="540" height="960" />
+      </div>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="wrap">
+      <div>Licensed and Insured</div>
+      <div>Workmanship Warranty</div>
+      <div>Residential and Commercial</div>
+      <div>Free on-site estimates</div>
+    </div>
+  </div>
+
+  <section class="section section-light" id="services">
+    <div class="wrap">
+      <h2 class="section-title">Every surface, one call</h2>
+      <p class="lede">New paving, repairs and maintenance for homes, ranches and businesses.</p>
+      <div class="tiles">
+        {services.map((s) => (
+          <a class="tile" href={s.href}>
+            <img src={`/images/${s.img}.webp`} alt={s.alt} loading="lazy" />
+            <div class="tile-cap"><h3>{s.title}</h3><p>{s.sub}</p></div>
+          </a>
+        ))}
+      </div>
+      <p class="also">Also: chip seal, gravel and millings, grading and drainage. <a href="/contact">Ask about your project</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="results">
+    <div class="wrap">
+      <h2 class="section-title">Potholes to fresh blacktop</h2>
+      <p class="lede">A community road we resurfaced. Same street, same angle.</p>
+      <div class="ba">
+        <figure><img src="/images/pothole-before.webp" alt="Road with potholes and patches before resurfacing" loading="lazy" /><figcaption class="tag tag-before">BEFORE</figcaption></figure>
+        <figure><img src="/images/pothole-after.webp" alt="Same road after fresh asphalt" loading="lazy" /><figcaption class="tag tag-after">AFTER</figcaption></figure>
+      </div>
+      <figure class="feature">
+        <img src="/images/grading.webp" alt="Freshly paved BMX track berm at sunset with a track loader behind it" loading="lazy" />
+        <figcaption><strong>Not just driveways</strong><span>A BMX track berm we shaped and paved. If it needs asphalt, we can build it.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section-deep" id="crew">
+    <div class="wrap split">
+      <div class="pair">
+        <img src="/images/hero-valley.webp" alt="Fresh asphalt driveway winding through an Oregon valley" loading="lazy" />
+        <img src="/images/paver3.webp" alt="Summit crew running the paver" loading="lazy" />
+      </div>
+      <div>
+        <h2 class="section-title">Built on a standard</h2>
+        <p class="lede" style="margin-bottom:24px">Every Summit job, and every crew we put on it, is held to the same five values.</p>
+        <div class="values">
+          {values.map(([v, d]) => <div class="value"><b>{v}</b><span>{d}</span></div>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {reviews.length > 0 && (
+    <section class="section" id="reviews">
+      <div class="wrap">
+        <h2 class="section-title" style="margin-bottom:32px">What customers say</h2>
+        <div class="reviews">
+          {reviews.map((r) => (
+            <blockquote class="review" style="margin:0">
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p>{r.text}</p>
+              <cite>{r.name}{r.town ? ` · ${r.town}` : ''}</cite>
+            </blockquote>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section-clay cta" id="quote">
+    <div class="wrap">
+      <div class="cta-copy">
+        <h2>Get your free estimate</h2>
+        <p>We'll come out, measure and give you one clear written price.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-bark" href="tel:5412460739">Call 541-246-0739</a>
+        <a class="btn btn-ghost" href="/quiz">Take the quiz</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,142 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Contact | Free Estimate | Summit Asphalt"
+  description="Request a free on-site estimate for asphalt paving, chip seal, seal coating or repairs in Western Oregon. Call 541-246-0739."
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Free estimate</p>
+      <h1>Tell us about your project</h1>
+      <p>Send the details and we'll reach out to set up a free on-site estimate. Prefer to talk? Call 541-246-0739.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap contact-layout">
+      <div class="form-card" id="contact-card">
+        <form id="contact-form" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="firstName">First name</label><input id="firstName" name="firstName" autocomplete="given-name" required /></div>
+            <div class="field"><label for="lastName">Last name</label><input id="lastName" name="lastName" autocomplete="family-name" required /></div>
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+            <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required /></div>
+            <div class="field">
+              <label for="propertyType">Property type</label>
+              <select id="propertyType" name="propertyType" required>
+                <option value="">Choose one</option>
+                <option>Rural property</option>
+                <option>Residential home</option>
+                <option>Commercial property</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="service">Service needed</label>
+              <select id="service" name="service" required>
+                <option value="">Choose one</option>
+                <option>Asphalt paving</option>
+                <option>Chip seal</option>
+                <option>Seal coating</option>
+                <option>Crack filling</option>
+                <option>Patching and repairs</option>
+                <option>Gravel, millings or grading</option>
+                <option>Gravel to asphalt conversion</option>
+                <option>Commercial paving</option>
+                <option>Not sure (need a consultation)</option>
+              </select>
+            </div>
+            <div class="field full"><label for="location">Property address or town <span class="opt">(optional)</span></label><input id="location" name="location" autocomplete="street-address" /></div>
+            <div class="field full"><label for="details">Project details</label><textarea id="details" name="details" required placeholder="Size of the area, current surface, any drainage problems, gate codes…"></textarea></div>
+            <div class="field">
+              <label for="timeline">Preferred timeline</label>
+              <select id="timeline" name="timeline" required>
+                <option value="">Choose one</option>
+                <option>As soon as possible</option>
+                <option>Within 1 month</option>
+                <option>Within 3 months</option>
+                <option>Just planning ahead</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="budget">Estimated budget</label>
+              <select id="budget" name="budget" required>
+                <option value="">Choose one</option>
+                <option>Under $5,000</option>
+                <option>$5,000 – $10,000</option>
+                <option>$10,000 – $25,000</option>
+                <option>$25,000+</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="heardFrom">How did you hear about us?</label>
+              <select id="heardFrom" name="heardFrom" required>
+                <option value="">Choose one</option>
+                <option>Google search</option>
+                <option>Facebook</option>
+                <option>Referral from friend or family</option>
+                <option>Saw your work in the neighborhood</option>
+                <option>Previous customer</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="hp" aria-hidden="true"><label for="company_website">Leave this empty</label><input id="company_website" name="company_website" tabindex="-1" autocomplete="off" /></div>
+          </div>
+          <input type="hidden" name="source" value="contact" />
+          <p class="form-error" id="contact-error" role="alert" hidden></p>
+          <div style="margin-top:22px"><button class="btn btn-clay" type="submit" id="contact-submit">Submit request</button></div>
+          <p class="form-note">By submitting, you agree to be contacted about your project. See our <a href="/privacy" style="color:#a4552b">privacy policy</a>.</p>
+        </form>
+        <div class="form-success" id="contact-success" hidden tabindex="-1">
+          <h2>Thanks, we got it</h2>
+          <p>We'll contact you within 24 hours about your project. Need us sooner? Call <a href="tel:5412460739" style="color:#a4552b">541-246-0739</a>.</p>
+        </div>
+      </div>
+
+      <aside class="contact-side">
+        <div><h3>Call or text</h3><p><a href="tel:5412460739">541-246-0739</a></p></div>
+        <div><h3>Email</h3><p><a href="mailto:info@summit-asphalt.com">info@summit-asphalt.com</a></p></div>
+        <div><h3>Hours</h3><p>Monday–Friday 7am–6pm<br />Saturday 8am–2pm</p></div>
+        <div><h3>Service area</h3><p>Western Oregon</p></div>
+        <div><h3>License</h3><p>Oregon CCB #257661</p></div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { sendLead, formToObject } from '../scripts/lead';
+
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const err = document.getElementById('contact-error') as HTMLParagraphElement;
+  const submit = document.getElementById('contact-submit') as HTMLButtonElement;
+  const success = document.getElementById('contact-success') as HTMLDivElement;
+
+  form.addEventListener('input', () => { err.hidden = true; });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const bad = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[required]')).find((el) => !el.value.trim() || !el.checkValidity());
+    if (bad) {
+      const label = form.querySelector(`label[for="${bad.id}"]`)?.textContent?.trim() || 'this field';
+      err.textContent = bad.type === 'email' && bad.value ? 'Enter a valid email address.' : `Fill in ${label.toLowerCase()}.`;
+      err.hidden = false;
+      bad.focus();
+      return;
+    }
+    submit.disabled = true;
+    submit.textContent = 'Sending…';
+    const result = await sendLead(formToObject(form));
+    if (result.ok) {
+      form.hidden = true;
+      success.hidden = false;
+      success.focus();
+    } else {
+      err.textContent = result.error || 'Something went wrong.';
+      err.hidden = false;
+      submit.disabled = false;
+      submit.textContent = 'Submit request';
+    }
+  });
+</script>

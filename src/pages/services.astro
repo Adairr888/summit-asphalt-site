@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+
+const services = [
+  {
+    id: 'paving', img: 'paver2', alt: 'Paver laying fresh asphalt',
+    title: 'Asphalt paving',
+    body: 'New asphalt for driveways, parking areas and private roads. A paved surface only lasts as long as what is under it, so every job starts with base prep, grading and drainage.',
+    points: ['Driveways, parking lots and private roads', 'Base repair and compaction before paving', 'Graded for drainage so water runs off, not in'],
+  },
+  {
+    id: 'chip-sealing', img: 'ranch-road', alt: 'Crew applying chip seal on a rural drive',
+    title: 'Chip seal',
+    body: 'Liquid asphalt topped with stone chips and rolled in. A tough, lower-cost surface that suits long rural driveways, ranch roads and low-traffic lanes.',
+    points: ['Lower cost per square foot than paving', 'Great for long and rural driveways', 'Rustic look with good traction'],
+  },
+  {
+    id: 'seal-coating', img: 'seal', alt: 'Crew seal coating a driveway',
+    title: 'Seal coating',
+    body: 'A protective coat that shields asphalt from water, sun and oil, and brings back that deep black finish. Regular seal coating is the cheapest way to make your pavement last.',
+    points: ['Protects against water, UV and chemicals', 'Restores a fresh black look', 'Recommended every few years'],
+  },
+  {
+    id: 'crack-filling', img: 'crackfill', alt: 'Hot crack filling on a parking lot',
+    title: 'Crack filling',
+    body: 'Hot, flexible rubberized filler that seals cracks so water can’t reach the base. Stopping water early is what keeps small cracks from turning into potholes.',
+    points: ['Hot-applied rubberized sealant', 'Prevents base damage and potholes', 'Pairs well with seal coating'],
+  },
+  {
+    id: 'patching', img: 'patch', alt: 'Plate compactor compacting an asphalt patch',
+    title: 'Patching and repairs',
+    body: 'Potholes, sunken spots and failed sections cut out, filled and compacted. Surface patches for wear, full-depth repairs when the base has failed.',
+    points: ['Pothole and depression repair', 'Full-depth patching for failed areas', 'Clean saw-cut edges'],
+  },
+  {
+    id: 'gravel-conversion', img: 'dusk-before', alt: 'Driveway graded and prepped before paving',
+    title: 'Gravel, millings and grading',
+    body: 'Road base, recycled asphalt millings and grading for driveways, pads and private roads, or as the first step in converting gravel to asphalt. Built to stop mud, ruts and puddles.',
+    points: ['¾" road base and recycled asphalt millings', 'Grading and drainage fixes', 'Gravel-to-asphalt conversions'],
+  },
+];
+
+const faqs = [
+  ['How long does asphalt last?', 'A properly installed driveway typically lasts 15 to 20 years with basic upkeep: seal coating every few years and filling cracks when they show up.'],
+  ['When can I drive on new asphalt?', 'You can usually walk on it within a few hours. Keep vehicles off for about 3 to 5 days, and a bit longer in hot weather while it cures.'],
+  ['What is the difference between seal coating and resurfacing?', 'Seal coating is a thin protective layer for asphalt that is still in good shape. Resurfacing adds a new layer of asphalt over a worn surface that still has a solid base.'],
+  ['Chip seal or asphalt for my driveway?', 'Chip seal costs less and works well for long rural drives. Asphalt gives a smoother finish and suits more traffic. We’ll walk your property and tell you straight which makes sense.'],
+  ['When is the best time to pave in Oregon?', 'Warm, dry weather from late spring through early fall is ideal for paving. Grading, gravel and base work can often be done year-round.'],
+  ['Do you offer a warranty?', 'Yes. Our work is backed by a workmanship warranty. Terms are spelled out in your written agreement.'],
+];
+---
+<Base
+  title="Services | Summit Asphalt"
+  description="Asphalt paving, chip seal, seal coating, crack filling, patching, gravel, millings and grading for Oregon homes, ranches and businesses."
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h1>Every surface, one call</h1>
+      <p>From new paving to repairs and maintenance, we match the right surface to your property and your budget.</p>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="wrap">
+      {services.map((s) => (
+        <article class="svc" id={s.id}>
+          <img src={`/images/${s.img}.webp`} alt={s.alt} loading="lazy" />
+          <div>
+            <h2>{s.title}</h2>
+            <p>{s.body}</p>
+            <ul>{s.points.map((p) => <li>{p}</li>)}</ul>
+            <a class="btn btn-clay" href="/contact">Get a free estimate</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section-title" style="margin-bottom:24px">Common questions</h2>
+      <div class="faq">
+        {faqs.map(([q, a]) => (
+          <details><summary>{q}</summary><p>{a}</p></details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-clay cta">
+    <div class="wrap">
+      <div class="cta-copy">
+        <h2>Not sure what you need?</h2>
+        <p>Take the 60-second quiz or give us a call.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-bark" href="/quiz">Take the quiz</a>
+        <a class="btn btn-ghost" href="tel:5412460739">541-246-0739</a>
+      </div>
+    </div>
+  </section>
+</Base>

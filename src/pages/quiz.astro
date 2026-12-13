@@ -1,0 +1,210 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Property Solution Quiz | Summit Asphalt"
+  description="Answer a few quick questions and get a personalized recommendation for your driveway, road or parking lot from Summit Asphalt."
+>
+  <section class="section">
+    <div class="wrap">
+      <div class="quiz" id="quiz">
+        <div id="quiz-intro">
+          <p class="eyebrow">Property solution quiz</p>
+          <h1 style="font-size:clamp(36px,5vw,56px);color:#fff;margin-bottom:16px">What does your property need?</h1>
+          <p class="lede">Answer a few quick questions (about 60 seconds) and get a personalized recommendation from Summit.</p>
+          <button class="btn btn-clay" type="button" id="quiz-start">Start my free assessment</button>
+        </div>
+
+        <div id="quiz-run" hidden>
+          <div class="quiz-progress" aria-hidden="true"><span id="quiz-bar"></span></div>
+          <div class="quiz-step" id="quiz-step" tabindex="-1">
+            <p class="eyebrow" id="quiz-count"></p>
+            <h2 id="quiz-q"></h2>
+            <p class="hint" id="quiz-hint"></p>
+            <div class="options" id="quiz-options" role="group" aria-labelledby="quiz-q"></div>
+            <p class="quiz-error" id="quiz-error" role="alert"></p>
+            <div class="quiz-nav">
+              <button class="btn btn-ghost" type="button" id="quiz-back">Back</button>
+              <button class="btn btn-clay" type="button" id="quiz-next">Continue</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="quiz-form-wrap" hidden>
+          <h2 class="section-title" tabindex="-1" id="quiz-form-title">Your recommendation is ready</h2>
+          <p class="lede" style="margin-bottom:20px">Enter your details to see it. We'll follow up with pricing for your property.</p>
+          <div class="form-card">
+            <form id="quiz-form" novalidate>
+              <div class="form-grid">
+                <div class="field"><label for="q-firstName">First name</label><input id="q-firstName" name="firstName" autocomplete="given-name" required /></div>
+                <div class="field"><label for="q-lastName">Last name</label><input id="q-lastName" name="lastName" autocomplete="family-name" required /></div>
+                <div class="field"><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email" required /></div>
+                <div class="field"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" required /></div>
+                <div class="field full"><label for="q-location">Property address or town <span class="opt">(optional)</span></label><input id="q-location" name="location" autocomplete="street-address" /></div>
+                <div class="field full"><label for="q-details">Anything else we should know? <span class="opt">(optional)</span></label><textarea id="q-details" name="details"></textarea></div>
+                <div class="hp" aria-hidden="true"><label for="q-hp">Leave this empty</label><input id="q-hp" name="company_website" tabindex="-1" autocomplete="off" /></div>
+              </div>
+              <p class="form-error" id="quiz-form-error" role="alert" hidden></p>
+              <div class="quiz-nav" style="justify-content:flex-start">
+                <button class="btn btn-clay" type="submit" id="quiz-submit">Get my recommendation</button>
+                <button class="btn btn-ghost" type="button" id="quiz-form-back" style="color:#3a2f28;border-color:#3a2f28">Back</button>
+              </div>
+              <p class="form-note">By submitting, you agree to be contacted about your project. See our <a href="/privacy" style="color:#a4552b">privacy policy</a>.</p>
+            </form>
+          </div>
+        </div>
+
+        <div id="quiz-done" hidden>
+          <h2 class="section-title" tabindex="-1" id="quiz-done-title">Thanks! Here's our take</h2>
+          <div class="rec"><h3 id="rec-title"></h3><p id="rec-body"></p></div>
+          <p class="lede">We'll reach out within 24 hours to set up your free on-site estimate. Want to talk now?</p>
+          <div class="btn-row"><a class="btn btn-clay" href="tel:5412460739">Call 541-246-0739</a><a class="btn btn-ghost" href="/services">See our services</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { sendLead, formToObject } from '../scripts/lead';
+
+  type Step = { id: string; q: string; hint?: string; multi?: boolean; max?: number; options: string[] };
+
+  const S: Record<string, Step> = {
+    property: { id: 'property', q: 'What type of property is this for?', options: ['Rural residential (1+ acres)', 'Residential home (city or suburb)', 'Commercial property', 'Other'] },
+    surface: { id: 'surface', q: 'What is the current surface?', options: ['Gravel or dirt', 'Aging asphalt', 'Concrete that needs replacing', 'New construction (nothing there yet)'] },
+    gravelProblems: { id: 'gravelProblems', q: 'What problems are you dealing with?', hint: 'Choose all that apply.', multi: true, options: ['Mud when it rains', 'Dust in dry weather', 'Constant upkeep and regrading', 'Ruts and potholes', 'Gravel tracked into the house or shop', 'Poor curb appeal', 'No problems, just ready to upgrade'] },
+    asphaltProblems: { id: 'asphaltProblems', q: 'What is happening with your asphalt?', hint: 'Choose all that apply.', multi: true, options: ['Cracking', 'Water pooling or drainage problems', 'Potholes or uneven spots', 'Faded and gray', 'Edges breaking down', 'Oil or chemical stains', 'Frost or winter damage'] },
+    priorities: { id: 'priorities', q: 'What matters most to you?', hint: 'Choose up to 3.', multi: true, max: 3, options: ['Durability', 'Low maintenance', 'Curb appeal', 'Budget', 'Weather resistance', 'Premium look', 'Environmental impact'] },
+    areaSize: { id: 'areaSize', q: 'About how big is the area?', options: ['Small (under 1,000 sq ft)', 'Medium (1,000–3,000 sq ft)', 'Large (3,000–10,000 sq ft)', 'Very large (10,000+ sq ft, long drive or road)', 'Not sure'] },
+    timeline: { id: 'timeline', q: 'When are you hoping to get this done?', options: ['As soon as possible', 'Within 3 months', 'Within 6 months', 'Just researching'] },
+    commercialType: { id: 'commercialType', q: 'What type of commercial property?', options: ['Retail or business with customer parking', 'Office or multi-tenant', 'Industrial or warehouse', 'Apartment complex or HOA', 'Other'] },
+    commercialConcerns: { id: 'commercialConcerns', q: 'What are your main concerns?', hint: 'Choose all that apply.', multi: true, options: ['Customer or tenant experience', 'ADA compliance', 'Drainage', 'Appearance', 'Heavy-traffic durability', 'Maintenance costs', 'Liability and trip hazards'] },
+    lotSize: { id: 'lotSize', q: 'About how big is the lot?', options: ['Under 5,000 sq ft', '5,000–15,000 sq ft', '15,000–30,000 sq ft', '30,000+ sq ft', 'Not sure'] },
+    commercialTimeline: { id: 'commercialTimeline', q: 'What is your timeline?', options: ['Urgent', 'Within 30 days', 'This quarter', 'Next quarter', 'Just researching'] },
+  };
+
+  const answers: Record<string, string[]> = {};
+
+  function path(): string[] {
+    const p = answers.property?.[0];
+    if (p === 'Commercial property') return ['property', 'commercialType', 'commercialConcerns', 'lotSize', 'commercialTimeline'];
+    const s = answers.surface?.[0];
+    const mid = s === 'Gravel or dirt' ? 'gravelProblems' : s === 'Aging asphalt' ? 'asphaltProblems' : 'priorities';
+    return ['property', 'surface', mid, 'areaSize', 'timeline'];
+  }
+
+  function recommend(): { title: string; body: string } {
+    const has = (id: string, v: string) => (answers[id] || []).includes(v);
+    if (answers.property?.[0] === 'Commercial property') {
+      return { title: 'Commercial assessment: repair, seal and maintain', body: 'Most lots get the best value from fixing failed areas first (patching and crack filling), then seal coating to protect the rest. We’ll walk the lot, flag trip hazards and drainage issues, and give you a clear plan and price.' };
+    }
+    const s = answers.surface?.[0];
+    if (s === 'Gravel or dirt') {
+      const big = (answers.areaSize?.[0] || '').startsWith('Very large');
+      const rural = answers.property?.[0]?.startsWith('Rural');
+      if (big || rural) return { title: 'Chip seal or asphalt over a rebuilt base', body: 'For a rural or long driveway, chip seal gets rid of mud and dust at a lower cost per foot, while asphalt gives the smoothest finish. Either way, we fix the base and drainage first so the ruts don’t come back.' };
+      return { title: 'Gravel-to-asphalt conversion', body: 'We’ll grade and compact the base, fix drainage, and pave it, so you can stop fighting mud, dust and gravel for good.' };
+    }
+    if (s === 'Aging asphalt') {
+      if (has('asphaltProblems', 'Potholes or uneven spots') || has('asphaltProblems', 'Edges breaking down') || has('asphaltProblems', 'Water pooling or drainage problems')) {
+        return { title: 'Repair, then protect', body: 'Patch the failed spots and fix drainage first, then crack fill and seal coat the rest. If too much of the surface has failed, a new overlay can be the better value, and we’ll tell you straight.' };
+      }
+      return { title: 'Crack fill and seal coat', body: 'Your asphalt likely just needs protection: hot crack filling to keep water out, then a seal coat to bring back the black and add years of life.' };
+    }
+    return { title: 'New asphalt paving', body: 'We’ll build a proper compacted base, grade it for drainage, and pave it to last, matched to your priorities and budget.' };
+  }
+
+  const $ = (id: string) => document.getElementById(id)!;
+  let idx = 0;
+
+  function render() {
+    const steps = path();
+    const step = S[steps[idx]];
+    const chosen = answers[step.id] || [];
+    $('quiz-count').textContent = `Question ${idx + 1} of ${steps.length}`;
+    $('quiz-q').textContent = step.q;
+    $('quiz-hint').textContent = step.hint || '';
+    $('quiz-error').textContent = '';
+    ($('quiz-bar') as HTMLElement).style.width = `${(idx / steps.length) * 100}%`;
+    ($('quiz-back') as HTMLButtonElement).style.visibility = idx === 0 ? 'hidden' : 'visible';
+    const box = $('quiz-options');
+    box.replaceChildren();
+    step.options.forEach((opt) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'option' + (step.multi ? ' multi' : '');
+      b.setAttribute('aria-pressed', String(chosen.includes(opt)));
+      const mark = document.createElement('span');
+      mark.className = 'box';
+      mark.setAttribute('aria-hidden', 'true');
+      const label = document.createElement('span');
+      label.textContent = opt;
+      b.append(mark, label);
+      b.addEventListener('click', () => choose(step, opt));
+      box.appendChild(b);
+    });
+  }
+
+  function choose(step: Step, opt: string) {
+    let cur = answers[step.id] || [];
+    if (step.multi) {
+      if (cur.includes(opt)) cur = cur.filter((o) => o !== opt);
+      else if (step.max && cur.length >= step.max) { $('quiz-error').textContent = `Choose up to ${step.max}.`; return; }
+      else cur = [...cur, opt];
+      answers[step.id] = cur;
+      render();
+    } else {
+      answers[step.id] = [opt];
+      render();
+      setTimeout(next, 180);
+    }
+  }
+
+  function next() {
+    const steps = path();
+    const step = S[steps[idx]];
+    if (!(answers[step.id] || []).length) { $('quiz-error').textContent = 'Choose an answer to continue.'; return; }
+    if (idx < steps.length - 1) { idx++; render(); ($('quiz-step') as HTMLElement).focus(); }
+    else { $('quiz-run').hidden = true; $('quiz-form-wrap').hidden = false; ($('quiz-form-title') as HTMLElement).focus(); }
+  }
+
+  $('quiz-start').addEventListener('click', () => { $('quiz-intro').hidden = true; $('quiz-run').hidden = false; idx = 0; render(); ($('quiz-step') as HTMLElement).focus(); });
+  $('quiz-next').addEventListener('click', next);
+  $('quiz-back').addEventListener('click', () => { if (idx > 0) { idx--; render(); } });
+  $('quiz-form-back').addEventListener('click', () => { $('quiz-form-wrap').hidden = true; $('quiz-run').hidden = false; idx = path().length - 1; render(); });
+
+  const form = $('quiz-form') as HTMLFormElement;
+  const err = $('quiz-form-error');
+  const submit = $('quiz-submit') as HTMLButtonElement;
+  form.addEventListener('input', () => { err.hidden = true; });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const bad = Array.from(form.querySelectorAll<HTMLInputElement>('[required]')).find((el) => !el.value.trim() || !el.checkValidity());
+    if (bad) {
+      const label = form.querySelector(`label[for="${bad.id}"]`)?.textContent?.trim() || 'this field';
+      err.textContent = bad.type === 'email' && bad.value ? 'Enter a valid email address.' : `Fill in ${label.toLowerCase()}.`;
+      err.hidden = false;
+      bad.focus();
+      return;
+    }
+    const rec = recommend();
+    const payload: Record<string, string> = { ...formToObject(form), source: 'quiz', recommendation: rec.title };
+    path().forEach((id) => { payload[`q_${id}`] = (answers[id] || []).join(', '); });
+    submit.disabled = true;
+    submit.textContent = 'Sending…';
+    const result = await sendLead(payload);
+    if (!result.ok) {
+      err.textContent = result.error || 'Something went wrong.';
+      err.hidden = false;
+      submit.disabled = false;
+      submit.textContent = 'Get my recommendation';
+      return;
+    }
+    $('rec-title').textContent = rec.title;
+    $('rec-body').textContent = rec.body;
+    $('quiz-form-wrap').hidden = true;
+    $('quiz-done').hidden = false;
+    ($('quiz-done-title') as HTMLElement).focus();
+  });
+</script>
