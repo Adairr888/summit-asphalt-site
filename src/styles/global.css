@@ -53,7 +53,7 @@ p { margin: 0; }
 .header-cta { display: flex; gap: 10px; align-items: center; }
 .header-phone { color: var(--text-on-dark); text-decoration: none; font-weight: 600; white-space: nowrap; }
 .menu-btn { display: none; background: none; border: 1px solid var(--bark-line); color: var(--stone); border-radius: 6px; min-width: 48px; min-height: 48px; font-size: 22px; cursor: pointer; }
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .logo img { width: 72px; height: 72px; }
   .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
   .main-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--bark-deep); flex-direction: column; gap: 0; padding: 8px 20px 16px; border-bottom: 1px solid var(--bark-line); }
@@ -218,3 +218,19 @@ p { margin: 0; }
 .prose { max-width: 760px; }
 .prose h2 { font-size: 26px; color: #fff; margin: 32px 0 10px; }
 .prose p, .prose li { color: var(--muted-on-dark); font-size: 17px; margin-bottom: 12px; }
+
+/* Version 2 homepage: mobile tune-ups for inline-styled sections */
+.topbar { background: var(--fir); font-size: 14px; font-weight: 500; }
+.topbar .wrap { display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; padding-top: 8px; padding-bottom: 8px; }
+.btn-outline-light { border: 1.5px solid var(--stone); color: #fff; background: transparent; }
+.btn-outline-light:hover { background: var(--stone); color: var(--bark); }
+@media (max-width: 640px) {
+  .home2 section { padding-top: 64px !important; padding-bottom: 64px !important; }
+  .home2 #top > div:first-child { padding: 48px 20px 40px !important; }
+  .home2 h2 { font-size: 34px !important; }
+  .home2 .hero2-photo { min-height: 380px !important; }
+  .home2 img[style*="height: 460px"], .home2 img[style*="height: 520px"] { height: 320px !important; }
+  .home2 a[style*="display: flex"] img { width: 110px !important; height: auto !important; }
+  .topbar .wrap span:last-child { display: none; }
+  .header-cta .btn-outline-light { display: none; }
+}

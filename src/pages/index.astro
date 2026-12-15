@@ -1,128 +1,157 @@
 ---
 import Base from '../layouts/Base.astro';
-
-const services = [
-  { href: '/services#paving', img: 'paver2', alt: 'Paver laying asphalt', title: 'Asphalt paving', sub: 'Driveways, lots, private roads' },
-  { href: '/services#seal-coating', img: 'seal', alt: 'Crew seal coating a driveway', title: 'Seal coating', sub: 'Protect and restore the black' },
-  { href: '/services#crack-filling', img: 'crackfill', alt: 'Hot crack filling', title: 'Crack filling', sub: 'Stop water before it spreads' },
-  { href: '/services#patching', img: 'patch', alt: 'Plate compactor on an asphalt patch', title: 'Patching and potholes', sub: 'Cut, fill and compact' },
-];
-const values = [
-  ['Standard', 'Lead by example'],
-  ['Operate', 'Surgical with every tool'],
-  ['Speed', 'Every job flow is designed around efficiency'],
-  ['Ownership', 'Everyone owns their work'],
-  ['Improve', 'Better every day'],
-];
-// Add real Google reviews here (with permission). The section hides itself while this is empty.
-const reviews: { text: string; name: string; town?: string }[] = [];
 ---
 <Base
-  title="Summit Asphalt | Oregon Asphalt Paving, Chip Seal and Seal Coating"
-  description="Asphalt paving, chip seal, seal coating, crack filling and patching for Oregon driveways, ranch roads and businesses. Licensed and insured, CCB #257661. Free estimates."
+  title="Summit Asphalt | Paving, Chip Seal and Seal Coating in Central and Western Oregon"
+  description="Asphalt paving, chip seal, seal coating, crack filling and gravel for homes, ranches and businesses across Central and Western Oregon. 200+ jobs, 30+ five-star reviews. CCB #257661."
 >
-  <section class="hero" id="top">
-    <div class="wrap">
-      <div class="hero-copy">
-        <p class="eyebrow">Oregon paving contractor · CCB #257661</p>
-        <h1>One call. The right crew for every job.</h1>
-        <p class="hero-sub">From a single driveway to a full private road, Summit runs your project start to finish and matches the right crew and equipment to the size of the job. One point of contact, one clear price, one warranty.</p>
-        <div class="btn-row">
-          <a class="btn btn-clay" href="/contact">Get a free estimate</a>
-          <a class="btn btn-ghost" href="tel:5412460739">541-246-0739</a>
-        </div>
-      </div>
-      <div class="hero-photos">
-        <img class="tall" src="/images/paver1.webp" alt="Summit crew paving with a LeeBoy paver fed by a dump truck" width="540" height="960" fetchpriority="high" />
-        <img src="/images/roller.webp" alt="Summit operator on the roller" width="1050" height="1400" />
-        <img src="/images/cat1.webp" alt="CAT track loader on a paving job" width="540" height="960" />
-      </div>
-    </div>
-  </section>
+<div class="home2">
+<section id="top" style="display: flex; flex-wrap: wrap; background: #3A2F28">
+<div style="flex: 1 1 560px; min-width: 0; padding: 88px 48px 72px max(24px, calc((100% - 1280px) / 2 + 32px)); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 22px; font-size: 15px">
+<span style="color: #F2B36B; letter-spacing: 2px; font-size: 18px">★★★★★</span>
+<span style="font-weight: 600">30+ five-star reviews</span>
+<span style="color: #BFB3A3">· 200+ jobs completed</span>
+</div>
+<h1 style="margin: 0; font-family: var(--slab); font-weight: 800; font-size: clamp(42px, 5.2vw, 72px); line-height: 1.03; color: #FFFFFF; max-width: 640px">One call. The right crew for every job.</h1>
+<p style="margin: 22px 0 30px; font-size: 19px; color: #D9CFC0; max-width: 540px">Paving, chip seal, seal coating and gravel for homes, ranches and businesses across Central and Western Oregon. One point of contact, one clear written price, one warranty.</p>
+<p style="margin: 0 0 12px; font-weight: 600; font-size: 15px; color: #FFFFFF">What does your property need?</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 540px; margin-bottom: 26px">
+<a href="/quiz" style="background: #2A211B; border: 1.5px solid #5C4C40; color: #EFEBE2; text-decoration: none; font-weight: 600; padding: 15px 16px; border-radius: 8px">New asphalt paving →</a>
+<a href="/quiz" style="background: #2A211B; border: 1.5px solid #5C4C40; color: #EFEBE2; text-decoration: none; font-weight: 600; padding: 15px 16px; border-radius: 8px">Chip seal a long drive →</a>
+<a href="/quiz" style="background: #2A211B; border: 1.5px solid #5C4C40; color: #EFEBE2; text-decoration: none; font-weight: 600; padding: 15px 16px; border-radius: 8px">Seal coat and cracks →</a>
+<a href="/quiz" style="background: #2A211B; border: 1.5px solid #5C4C40; color: #EFEBE2; text-decoration: none; font-weight: 600; padding: 15px 16px; border-radius: 8px">Fix mud, ruts and gravel →</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+<a href="/contact" style="background: #A4552B; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px; padding: 16px 28px; border-radius: 6px">Get my free estimate</a>
+<a href="tel:5412460739" style="color: #FFFFFF; font-weight: 600; font-size: 17px; text-decoration: none">or call 541-246-0739</a>
+</div>
+</div>
+<div class="hero2-photo" style="flex: 1 1 480px; min-height: 640px; position: relative">
+<img fetchpriority="high" src="/images/paver1.webp" alt="Summit crew paving with a LeeBoy paver fed by a dump truck" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; left: 24px; bottom: 24px; background: #EFEBE2; color: #3A2F28; border-radius: 10px; padding: 14px 18px; max-width: 280px">
+<p style="margin: 0; font-family: var(--slab); font-weight: 800; font-size: 20px">We reach out within 48 hours</p>
+<p style="margin: 2px 0 0; font-size: 14px; color: #5A4A3F">to book your free on-site estimate.</p>
+</div>
+</div>
+</section>
 
-  <div class="trust">
-    <div class="wrap">
-      <div>Licensed and Insured</div>
-      <div>Workmanship Warranty</div>
-      <div>Residential and Commercial</div>
-      <div>Free on-site estimates</div>
-    </div>
-  </div>
+<div style="background: #EFEBE2; color: #3A2F28">
+<div style="max-width: 1280px; margin: 0 auto; padding: 30px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px">
+<div><p style="margin: 0; font-family: var(--slab); font-weight: 800; font-size: 34px; color: #3A2F28">200+</p><p style="margin: 0; font-size: 15px; color: #5A4A3F">Jobs completed in Oregon</p></div>
+<div><p style="margin: 0; font-family: var(--slab); font-weight: 800; font-size: 34px; color: #3A2F28">30+ ★</p><p style="margin: 0; font-size: 15px; color: #5A4A3F">Five-star reviews</p></div>
+<div><p style="margin: 0; font-family: var(--slab); font-weight: 800; font-size: 34px; color: #3A2F28">48 hr</p><p style="margin: 0; font-size: 15px; color: #5A4A3F">Response to book your on-site visit</p></div>
+<div><p style="margin: 0; font-family: var(--slab); font-weight: 800; font-size: 34px; color: #A4552B">Warranty</p><p style="margin: 0; font-size: 15px; color: #5A4A3F">On every finished job</p></div>
+</div>
+</div>
 
-  <section class="section section-light" id="services">
-    <div class="wrap">
-      <h2 class="section-title">Every surface, one call</h2>
-      <p class="lede">New paving, repairs and maintenance for homes, ranches and businesses.</p>
-      <div class="tiles">
-        {services.map((s) => (
-          <a class="tile" href={s.href}>
-            <img src={`/images/${s.img}.webp`} alt={s.alt} loading="lazy" />
-            <div class="tile-cap"><h3>{s.title}</h3><p>{s.sub}</p></div>
-          </a>
-        ))}
-      </div>
-      <p class="also">Also: chip seal, gravel and millings, grading and drainage. <a href="/contact">Ask about your project</a></p>
-    </div>
-  </section>
+<section id="services" style="background: #F6F3EC; color: #3A2F28; padding: 96px 0">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 48px; justify-content: space-between; align-items: flex-end; margin-bottom: 40px">
+<div><p style="margin: 0 0 10px; font-weight: 700; letter-spacing: 2px; font-size: 13px; color: #A4552B">SERVICES</p><h2 style="margin: 0; font-family: var(--slab); font-weight: 800; font-size: 46px; line-height: 1.08">Every surface, one call</h2></div>
+<p style="margin: 0; font-size: 18px; max-width: 460px; color: #5A4A3F">From a cracked driveway to a half-mile ranch road, we match the surface to your property and your budget.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 20px">
+<a href="/services#paving" style="display: flex; background: #FFFFFF; border: 1px solid #E0D8CA; border-radius: 12px; overflow: hidden; text-decoration: none; color: #3A2F28"><img loading="lazy" src="/images/paver2.webp" alt="Paver laying asphalt" style="width: 150px; height: 150px; object-fit: cover; flex: none"><div style="padding: 20px 22px"><h3 style="margin: 0 0 6px; font-family: var(--slab); font-size: 21px">Asphalt paving</h3><p style="margin: 0; font-size: 15px; color: #5A4A3F">Driveways, lots and private roads on a compacted base.</p></div></a>
+<a href="/services#chip-sealing" style="display: flex; background: #FFFFFF; border: 1px solid #E0D8CA; border-radius: 12px; overflow: hidden; text-decoration: none; color: #3A2F28"><img loading="lazy" src="/images/ranch-road.webp" alt="Crew applying chip seal" style="width: 150px; height: 150px; object-fit: cover; flex: none"><div style="padding: 20px 22px"><h3 style="margin: 0 0 6px; font-family: var(--slab); font-size: 21px">Chip seal</h3><p style="margin: 0; font-size: 15px; color: #5A4A3F">Tough, lower-cost surface for long rural drives.</p></div></a>
+<a href="/services#seal-coating" style="display: flex; background: #FFFFFF; border: 1px solid #E0D8CA; border-radius: 12px; overflow: hidden; text-decoration: none; color: #3A2F28"><img loading="lazy" src="/images/seal.webp" alt="Crew seal coating a driveway" style="width: 150px; height: 150px; object-fit: cover; flex: none"><div style="padding: 20px 22px"><h3 style="margin: 0 0 6px; font-family: var(--slab); font-size: 21px">Seal coating</h3><p style="margin: 0; font-size: 15px; color: #5A4A3F">Protect the surface and bring back the black.</p></div></a>
+<a href="/services#crack-filling" style="display: flex; background: #FFFFFF; border: 1px solid #E0D8CA; border-radius: 12px; overflow: hidden; text-decoration: none; color: #3A2F28"><img loading="lazy" src="/images/crackfill.webp" alt="Hot crack filling" style="width: 150px; height: 150px; object-fit: cover; flex: none"><div style="padding: 20px 22px"><h3 style="margin: 0 0 6px; font-family: var(--slab); font-size: 21px">Crack filling</h3><p style="margin: 0; font-size: 15px; color: #5A4A3F">Hot rubberized fill that keeps water out of the base.</p></div></a>
+<a href="/services#patching" style="display: flex; background: #FFFFFF; border: 1px solid #E0D8CA; border-radius: 12px; overflow: hidden; text-decoration: none; color: #3A2F28"><img loading="lazy" src="/images/patch.webp" alt="Compacting an asphalt patch" style="width: 150px; height: 150px; object-fit: cover; flex: none"><div style="padding: 20px 22px"><h3 style="margin: 0 0 6px; font-family: var(--slab); font-size: 21px">Patching and potholes</h3><p style="margin: 0; font-size: 15px; color: #5A4A3F">Cut, fill and compact failed spots for good.</p></div></a>
+<a href="/services#gravel-conversion" style="display: flex; background: #FFFFFF; border: 1px solid #E0D8CA; border-radius: 12px; overflow: hidden; text-decoration: none; color: #3A2F28"><img loading="lazy" src="/images/dusk-before.webp" alt="Driveway graded and prepped" style="width: 150px; height: 150px; object-fit: cover; flex: none"><div style="padding: 20px 22px"><h3 style="margin: 0 0 6px; font-family: var(--slab); font-size: 21px">Gravel, millings and grading</h3><p style="margin: 0; font-size: 15px; color: #5A4A3F">Road base and drainage that end mud and ruts.</p></div></a>
+</div>
+</div>
+</section>
 
-  <section class="section" id="results">
-    <div class="wrap">
-      <h2 class="section-title">Potholes to fresh blacktop</h2>
-      <p class="lede">A community road we resurfaced. Same street, same angle.</p>
-      <div class="ba">
-        <figure><img src="/images/pothole-before.webp" alt="Road with potholes and patches before resurfacing" loading="lazy" /><figcaption class="tag tag-before">BEFORE</figcaption></figure>
-        <figure><img src="/images/pothole-after.webp" alt="Same road after fresh asphalt" loading="lazy" /><figcaption class="tag tag-after">AFTER</figcaption></figure>
-      </div>
-      <figure class="feature">
-        <img src="/images/grading.webp" alt="Freshly paved BMX track berm at sunset with a track loader behind it" loading="lazy" />
-        <figcaption><strong>Not just driveways</strong><span>A BMX track berm we shaped and paved. If it needs asphalt, we can build it.</span></figcaption>
-      </figure>
-    </div>
-  </section>
+<section id="work" style="background: #3A2F28; padding: 96px 0">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 32px">
+<p style="margin: 0 0 10px; font-weight: 700; letter-spacing: 2px; font-size: 13px; color: #E8A57C">OUR WORK</p>
+<h2 style="margin: 0 0 12px; font-family: var(--slab); font-weight: 800; font-size: 46px; color: #FFFFFF">Real jobs. Real crews. No stock photos.</h2>
+<p style="margin: 0 0 36px; font-size: 18px; max-width: 620px; color: #D9CFC0">Every photo on this site is a Summit job.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px">
+<figure style="margin: 0; position: relative"><img loading="lazy" src="/images/pothole-before.webp" alt="Road with potholes before resurfacing" style="width: 100%; height: 460px; object-fit: cover; border-radius: 12px; display: block"><figcaption style="position: absolute; top: 14px; left: 14px; background: #EFEBE2; color: #3A2F28; font-weight: 700; padding: 5px 12px; border-radius: 4px; font-size: 13px; letter-spacing: 1px">BEFORE</figcaption></figure>
+<figure style="margin: 0; position: relative"><img loading="lazy" src="/images/pothole-after.webp" alt="Same road after fresh asphalt" style="width: 100%; height: 460px; object-fit: cover; border-radius: 12px; display: block"><figcaption style="position: absolute; top: 14px; left: 14px; background: #A4552B; color: #FFFFFF; font-weight: 700; padding: 5px 12px; border-radius: 4px; font-size: 13px; letter-spacing: 1px">AFTER</figcaption></figure>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 16px">
+<figure style="margin: 0"><img loading="lazy" src="/images/hero-valley.webp" alt="Valley driveway paved" style="width: 100%; height: 220px; object-fit: cover; border-radius: 12px; display: block"><figcaption style="margin-top: 8px; font-size: 14px; color: #BFB3A3">Rural driveway · Roseburg</figcaption></figure>
+<figure style="margin: 0"><img loading="lazy" src="/images/grading.webp" alt="Paved BMX track berm" style="width: 100%; height: 220px; object-fit: cover; border-radius: 12px; display: block"><figcaption style="margin-top: 8px; font-size: 14px; color: #BFB3A3">BMX track berm · Klamath Falls</figcaption></figure>
+<figure style="margin: 0"><img loading="lazy" src="/images/new-home.webp" alt="New home driveway" style="width: 100%; height: 220px; object-fit: cover; border-radius: 12px; display: block"><figcaption style="margin-top: 8px; font-size: 14px; color: #BFB3A3">New construction · Klamath Falls</figcaption></figure>
+<figure style="margin: 0"><img loading="lazy" src="/images/ranch-fence.webp" alt="Ranch driveway with white fence" style="width: 100%; height: 220px; object-fit: cover; border-radius: 12px; display: block"><figcaption style="margin-top: 8px; font-size: 14px; color: #BFB3A3">Ranch entrance · Eugene</figcaption></figure>
+</div>
+</div>
+</section>
 
-  <section class="section section-deep" id="crew">
-    <div class="wrap split">
-      <div class="pair">
-        <img src="/images/hero-valley.webp" alt="Fresh asphalt driveway winding through an Oregon valley" loading="lazy" />
-        <img src="/images/paver3.webp" alt="Summit crew running the paver" loading="lazy" />
-      </div>
-      <div>
-        <h2 class="section-title">Built on a standard</h2>
-        <p class="lede" style="margin-bottom:24px">Every Summit job, and every crew we put on it, is held to the same five values.</p>
-        <div class="values">
-          {values.map(([v, d]) => <div class="value"><b>{v}</b><span>{d}</span></div>)}
-        </div>
-      </div>
-    </div>
-  </section>
+<section style="background: #F6F3EC; color: #3A2F28; padding: 96px 0">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 32px">
+<p style="margin: 0 0 10px; font-weight: 700; letter-spacing: 2px; font-size: 13px; color: #A4552B">HOW IT WORKS</p>
+<h2 style="margin: 0 0 40px; font-family: var(--slab); font-weight: 800; font-size: 46px">Four steps. No runaround.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px">
+<div style="border-top: 4px solid #3A2F28; padding-top: 18px"><p style="margin: 0; font-family: var(--slab); font-size: 34px; font-weight: 800; color: #A4552B">01</p><h3 style="margin: 4px 0 6px; font-size: 19px">Text, call or take the quiz</h3><p style="margin: 0; color: #5A4A3F">Tell us what's going on. Takes a minute.</p></div>
+<div style="border-top: 4px solid #3A2F28; padding-top: 18px"><p style="margin: 0; font-family: var(--slab); font-size: 34px; font-weight: 800; color: #A4552B">02</p><h3 style="margin: 4px 0 6px; font-size: 19px">Free on-site walk-through</h3><p style="margin: 0; color: #5A4A3F">We measure, check drainage and talk options.</p></div>
+<div style="border-top: 4px solid #3A2F28; padding-top: 18px"><p style="margin: 0; font-family: var(--slab); font-size: 34px; font-weight: 800; color: #A4552B">03</p><h3 style="margin: 4px 0 6px; font-size: 19px">One clear written price</h3><p style="margin: 0; color: #5A4A3F">Scope spelled out. No hidden fees.</p></div>
+<div style="border-top: 4px solid #3A2F28; padding-top: 18px"><p style="margin: 0; font-family: var(--slab); font-size: 34px; font-weight: 800; color: #A4552B">04</p><h3 style="margin: 4px 0 6px; font-size: 19px">Built and backed</h3><p style="margin: 0; color: #5A4A3F">Most jobs done in a day, with a workmanship warranty.</p></div>
+</div>
+</div>
+</section>
 
-  {reviews.length > 0 && (
-    <section class="section" id="reviews">
-      <div class="wrap">
-        <h2 class="section-title" style="margin-bottom:32px">What customers say</h2>
-        <div class="reviews">
-          {reviews.map((r) => (
-            <blockquote class="review" style="margin:0">
-              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <p>{r.text}</p>
-              <cite>{r.name}{r.town ? ` · ${r.town}` : ''}</cite>
-            </blockquote>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
+<section id="reviews" style="background: #2A211B; padding: 96px 0">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; align-items: flex-end; margin-bottom: 36px">
+<div><p style="margin: 0 0 10px; font-weight: 700; letter-spacing: 2px; font-size: 13px; color: #E8A57C">REVIEWS</p><h2 style="margin: 0; font-family: var(--slab); font-weight: 800; font-size: 46px; color: #FFFFFF">What customers say</h2></div>
+<div style="display: flex; align-items: center; gap: 14px; background: #3A2F28; border-radius: 10px; padding: 14px 20px"><span style="font-family: var(--slab); font-weight: 800; font-size: 36px; color: #FFFFFF">30+</span><div><p style="margin: 0; color: #F2B36B; letter-spacing: 2px">★★★★★</p><p style="margin: 0; font-size: 14px; color: #BFB3A3">Five-star reviews</p></div></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 18px">
+<figure style="margin: 0; background: #EFEBE2; color: #3A2F28; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px"><div><p style="margin: 0 0 10px; color: #A4552B; letter-spacing: 2px">★★★★★</p><blockquote style="margin: 0; font-size: 17px">“Summit Asphalt paved an area in front of our shop and they did an amazing job! Great team! They listened to me when I had issues without any attitude. Very professional!”</blockquote></div><figcaption style="font-weight: 600">Brandon · Cottage Grove</figcaption></figure>
+<figure style="margin: 0; background: #EFEBE2; color: #3A2F28; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px"><div><p style="margin: 0 0 10px; color: #A4552B; letter-spacing: 2px">★★★★★</p><blockquote style="margin: 0; font-size: 17px">“I hired Summit Asphalt to come out and seal my driveway. Everyone I spoke with were extremely nice and patiently answered all my questions. The young man who came out to seal the driveway was so nice, noticed places in the driveway that needed to be patched, and did that before I could even ask. He did an absolutely amazing job! I was very impressed with him and the work he did. I would hire them back in an instant. I highly recommend them and sure wish I would’ve hired them when I originally put in my asphalt driveway.”</blockquote></div><figcaption style="font-weight: 600">Kimberly Light · Springfield</figcaption></figure>
+<figure style="margin: 0; background: #EFEBE2; color: #3A2F28; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px"><div><p style="margin: 0 0 10px; color: #A4552B; letter-spacing: 2px">★★★★★</p><blockquote style="margin: 0; font-size: 17px">“Summit Asphalt did an excellent job! The work was done in a timely fashion and was cost effective. I would highly recommend them.”</blockquote></div><figcaption style="font-weight: 600">Allen Olson · Pleasant Hill</figcaption></figure>
+<figure style="margin: 0; background: #EFEBE2; color: #3A2F28; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px"><div><p style="margin: 0 0 10px; color: #A4552B; letter-spacing: 2px">★★★★★</p><blockquote style="margin: 0; font-size: 17px">“Great price, wonderful experienced crew, made us so glad we chose Summit!”</blockquote></div><figcaption style="font-weight: 600">Amy Lamb · Prineville</figcaption></figure>
+</div>
+</div>
+</section>
 
-  <section class="section section-clay cta" id="quote">
-    <div class="wrap">
-      <div class="cta-copy">
-        <h2>Get your free estimate</h2>
-        <p>We'll come out, measure and give you one clear written price.</p>
-      </div>
-      <div class="btn-row">
-        <a class="btn btn-bark" href="tel:5412460739">Call 541-246-0739</a>
-        <a class="btn btn-ghost" href="/quiz">Take the quiz</a>
-      </div>
-    </div>
-  </section>
+<section id="areas" style="background: #F6F3EC; color: #3A2F28; padding: 96px 0">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 520px; min-width: 0">
+<p style="margin: 0 0 10px; font-weight: 700; letter-spacing: 2px; font-size: 13px; color: #A4552B">SERVICE AREAS</p>
+<h2 style="margin: 0 0 14px; font-family: var(--slab); font-weight: 800; font-size: 46px">Central and Western Oregon</h2>
+<p style="margin: 0 0 28px; font-size: 18px; color: #5A4A3F; max-width: 560px">Free on-site estimates across Central and Western Oregon, in these towns and the country roads between them.</p>
+<div style="display: grid; gap: 22px">
+<div><p style="margin: 0 0 10px; font-weight: 700; font-size: 14px; letter-spacing: 1px; color: #1F3D2F">WILLAMETTE VALLEY</p><div style="display: flex; flex-wrap: wrap; gap: 8px"><a href="/contact" style="background: #1F3D2F; border: 1px solid #1F3D2F; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 99px">Portland</a><a href="/contact" style="background: #1F3D2F; border: 1px solid #1F3D2F; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 99px">Salem</a><a href="/contact" style="background: #1F3D2F; border: 1px solid #1F3D2F; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 99px">Albany</a><a href="/contact" style="background: #1F3D2F; border: 1px solid #1F3D2F; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 99px">Corvallis</a><a href="/contact" style="background: #1F3D2F; border: 1px solid #1F3D2F; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 99px">Eugene</a><a href="/contact" style="background: #1F3D2F; border: 1px solid #1F3D2F; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 99px">Springfield</a><a href="/contact" style="background: #1F3D2F; border: 1px solid #1F3D2F; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 99px">Pleasant Hill</a><a href="/contact" style="background: #1F3D2F; border: 1px solid #1F3D2F; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 99px">Cottage Grove</a></div></div>
+<div><p style="margin: 0 0 10px; font-weight: 700; font-size: 14px; letter-spacing: 1px; color: #1F3D2F">CENTRAL OREGON</p><div style="display: flex; flex-wrap: wrap; gap: 8px"><a href="/contact" style="background: #1F3D2F; border: 1px solid #1F3D2F; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 99px">Bend</a><a href="/contact" style="background: #1F3D2F; border: 1px solid #1F3D2F; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 99px">Redmond</a><a href="/contact" style="background: #1F3D2F; border: 1px solid #1F3D2F; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 99px">Sisters</a><a href="/contact" style="background: #1F3D2F; border: 1px solid #1F3D2F; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 99px">Prineville</a><a href="/contact" style="background: #1F3D2F; border: 1px solid #1F3D2F; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 99px">Sunriver</a><a href="/contact" style="background: #1F3D2F; border: 1px solid #1F3D2F; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 99px">La Pine</a></div></div>
+<div><p style="margin: 0 0 10px; font-weight: 700; font-size: 14px; letter-spacing: 1px; color: #5A4A3F">SOUTHERN OREGON</p><div style="display: flex; flex-wrap: wrap; gap: 8px"><a href="/contact" style="background: #FFFFFF; border: 1px solid #D6CDBD; color: #3A2F28; text-decoration: none; font-weight: 600; padding: 9px 15px; border-radius: 99px; font-size: 15px">Roseburg</a><a href="/contact" style="background: #FFFFFF; border: 1px solid #D6CDBD; color: #3A2F28; text-decoration: none; font-weight: 600; padding: 9px 15px; border-radius: 99px; font-size: 15px">Grants Pass</a><a href="/contact" style="background: #FFFFFF; border: 1px solid #D6CDBD; color: #3A2F28; text-decoration: none; font-weight: 600; padding: 9px 15px; border-radius: 99px; font-size: 15px">Medford</a><a href="/contact" style="background: #FFFFFF; border: 1px solid #D6CDBD; color: #3A2F28; text-decoration: none; font-weight: 600; padding: 9px 15px; border-radius: 99px; font-size: 15px">Klamath Falls</a></div></div>
+<div><p style="margin: 0 0 10px; font-weight: 700; font-size: 14px; letter-spacing: 1px; color: #5A4A3F">OREGON COAST</p><div style="display: flex; flex-wrap: wrap; gap: 8px"><a href="/contact" style="background: #FFFFFF; border: 1px solid #D6CDBD; color: #3A2F28; text-decoration: none; font-weight: 600; padding: 9px 15px; border-radius: 99px; font-size: 15px">Newport</a><a href="/contact" style="background: #FFFFFF; border: 1px solid #D6CDBD; color: #3A2F28; text-decoration: none; font-weight: 600; padding: 9px 15px; border-radius: 99px; font-size: 15px">Florence</a><a href="/contact" style="background: #FFFFFF; border: 1px solid #D6CDBD; color: #3A2F28; text-decoration: none; font-weight: 600; padding: 9px 15px; border-radius: 99px; font-size: 15px">Coos Bay</a><a href="/contact" style="background: #FFFFFF; border: 1px solid #D6CDBD; color: #3A2F28; text-decoration: none; font-weight: 600; padding: 9px 15px; border-radius: 99px; font-size: 15px">Lincoln City</a></div></div>
+</div>
+</div>
+<img loading="lazy" src="/images/valley-2.webp" alt="Long paved rural driveway in Oregon" style="flex: 1 1 380px; min-width: 0; width: 100%; height: 520px; object-fit: cover; border-radius: 12px">
+</div>
+</section>
+
+<section style="background: #3A2F28; padding: 88px 0">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<img loading="lazy" src="/images/paver3.webp" alt="Summit crew running the paver" style="flex: 1 1 380px; min-width: 0; width: 100%; height: 400px; object-fit: cover; border-radius: 12px">
+<div style="flex: 1 1 480px; min-width: 0">
+<h2 style="margin: 0 0 12px; font-family: var(--slab); font-weight: 800; font-size: 42px; color: #FFFFFF">Built on a standard</h2>
+<p style="margin: 0 0 24px; font-size: 18px; color: #D9CFC0">Every Summit job, and every crew we put on it, is held to the same five values.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
+<div style="border: 1px solid #4A3D34; border-radius: 8px; padding: 12px 14px"><p style="margin: 0; font-family: var(--slab); font-weight: 700; color: #E8A57C">Standard</p><p style="margin: 2px 0 0; font-size: 14px; color: #D9CFC0">Lead by example</p></div>
+<div style="border: 1px solid #4A3D34; border-radius: 8px; padding: 12px 14px"><p style="margin: 0; font-family: var(--slab); font-weight: 700; color: #E8A57C">Operate</p><p style="margin: 2px 0 0; font-size: 14px; color: #D9CFC0">Surgical with every tool</p></div>
+<div style="border: 1px solid #4A3D34; border-radius: 8px; padding: 12px 14px"><p style="margin: 0; font-family: var(--slab); font-weight: 700; color: #E8A57C">Speed</p><p style="margin: 2px 0 0; font-size: 14px; color: #D9CFC0">Every job flow is designed around efficiency</p></div>
+<div style="border: 1px solid #4A3D34; border-radius: 8px; padding: 12px 14px"><p style="margin: 0; font-family: var(--slab); font-weight: 700; color: #E8A57C">Ownership</p><p style="margin: 2px 0 0; font-size: 14px; color: #D9CFC0">Everyone owns their work</p></div>
+<div style="border: 1px solid #4A3D34; border-radius: 8px; padding: 12px 14px"><p style="margin: 0; font-family: var(--slab); font-weight: 700; color: #E8A57C">Improve</p><p style="margin: 2px 0 0; font-size: 14px; color: #D9CFC0">Better every day</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="quote" style="background: #A4552B; padding: 88px 0">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 32px; text-align: center">
+<h2 style="margin: 0 0 12px; font-family: var(--slab); font-weight: 800; font-size: 50px; color: #FFFFFF">Get your free estimate</h2>
+<p style="margin: 0 auto 30px; font-size: 19px; color: #FCEFE6; max-width: 620px">We reach out within 48 hours to book your free on-site estimate. Pick whatever's easiest for you.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
+<a href="/quiz" style="background: #2A211B; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px; padding: 16px 28px; border-radius: 6px">Take the 60-second quiz</a>
+<a href="sms:5412460739" style="background: #FFFFFF; color: #A4552B; text-decoration: none; font-weight: 700; font-size: 17px; padding: 16px 28px; border-radius: 6px">Text 541-246-0739</a>
+<a href="tel:5412460739" style="border: 2px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px; padding: 14px 26px; border-radius: 6px">Call now</a>
+</div>
+</div>
+</section>
+</div>
 </Base>

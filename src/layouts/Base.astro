@@ -12,10 +12,11 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const nav = [
   { href: '/services', label: 'Services' },
-  { href: '/#results', label: 'Our work' },
+  { href: '/#work', label: 'Our work' },
+  { href: '/#areas', label: 'Service areas' },
+  { href: '/#reviews', label: 'Reviews' },
   { href: '/about', label: 'About' },
   { href: '/quiz', label: 'Quiz' },
-  { href: '/contact', label: 'Contact' },
 ];
 const schema = {
   '@context': 'https://schema.org',
@@ -57,6 +58,7 @@ const schema = {
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="topbar"><div class="wrap"><span>Now booking spring paving · Free on-site estimates across Central and Western Oregon</span><span>Licensed and Insured · CCB #257661</span></div></div>
   <header class="site-header">
     <div class="wrap">
       <a class="logo" href="/" aria-label="Summit Asphalt home">
@@ -69,6 +71,7 @@ const schema = {
       </nav>
       <div class="header-cta">
         <a class="header-phone" href="tel:5412460739">541-246-0739</a>
+        <a class="btn btn-outline-light" href="sms:5412460739">Text us</a>
         <a class="btn btn-clay" href="/contact">Free estimate</a>
         <button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu">☰</button>
       </div>
@@ -102,7 +105,8 @@ const schema = {
         <div>
           <h3>Contact</h3>
           <ul>
-            <li><a href="tel:5412460739">541-246-0739</a></li>
+            <li><a href="tel:5412460739">Call 541-246-0739</a></li>
+            <li><a href="sms:5412460739">Text 541-246-0739</a></li>
             <li><a href="mailto:info@summit-asphalt.com">info@summit-asphalt.com</a></li>
             <li>Mon–Fri 7am–6pm · Sat 8am–2pm</li>
             <li>Serving Central and Western Oregon</li>
