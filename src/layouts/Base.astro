@@ -27,7 +27,7 @@ const schema = {
   telephone: '+1-541-246-0739',
   email: 'info@summit-asphalt.com',
   image: 'https://summit-asphalt.com/images/og.jpg',
-  logo: 'https://summit-asphalt.com/images/logo.png',
+  logo: 'https://summit-asphalt.com/icon-512.png',
   areaServed: 'Central and Western Oregon',
   address: { '@type': 'PostalAddress', addressLocality: 'Pleasant Hill', addressRegion: 'OR', addressCountry: 'US' },
   openingHoursSpecification: [
@@ -44,7 +44,11 @@ const schema = {
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
-  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#2a211b" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content={title} />
@@ -56,6 +60,7 @@ const schema = {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Summit Asphalt', alternateName: 'Summit Asphalt LLC', url: 'https://summit-asphalt.com/' })} />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
