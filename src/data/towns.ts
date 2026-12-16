@@ -92,12 +92,12 @@ export const towns: Town[] = [
 ];
 
 export const serviceInfo: Record<string, { title: string; text: string; href: string }> = {
-  paving: { title: 'Asphalt paving', text: 'New driveways, parking areas and private roads on a compacted base.', href: '/services#paving' },
-  'chip-sealing': { title: 'Chip seal', text: 'Tough, lower-cost surface for long rural drives and ranch roads.', href: '/services#chip-sealing' },
-  'seal-coating': { title: 'Seal coating', text: 'Protect your asphalt and bring back the deep black finish.', href: '/services#seal-coating' },
-  'crack-filling': { title: 'Crack filling', text: 'Hot rubberized fill that keeps water out of the base.', href: '/services#crack-filling' },
-  patching: { title: 'Patching and potholes', text: 'Failed spots cut out, filled and compacted for good.', href: '/services#patching' },
-  'gravel-conversion': { title: 'Gravel, millings and grading', text: 'Road base, millings and drainage that end mud and ruts.', href: '/services#gravel-conversion' },
-  commercial: { title: 'Commercial lots', text: 'Paving, repairs and maintenance for business and HOA lots.', href: '/services#paving' },
-  'private-roads': { title: 'Private roads', text: 'Paved and chip-sealed roads built for trucks and trailers.', href: '/services#chip-sealing' },
+  paving: { title: 'Asphalt paving', text: 'New driveways, parking areas and private roads on a compacted base.', href: '/services/#paving' },
+  'chip-sealing': { title: 'Chip seal', text: 'Tough, lower-cost surface for long rural drives and ranch roads.', href: '/services/#chip-sealing' },
+  'seal-coating': { title: 'Seal coating', text: 'Protect your asphalt and bring back the deep black finish.', href: '/services/#seal-coating' },
+  'crack-filling': { title: 'Crack filling', text: 'Hot rubberized fill that keeps water out of the base.', href: '/services/#crack-filling' },
+  patching: { title: 'Patching and potholes', text: 'Failed spots cut out, filled and compacted for good.', href: '/services/#patching' },
+  'gravel-conversion': { title: 'Gravel, millings and grading', text: 'Road base, millings and drainage that end mud and ruts.', href: '/services/#gravel-conversion' },
+  commercial: { title: 'Commercial lots', text: 'Paving, repairs and maintenance for business and HOA lots.', href: '/services/#paving' },
+  'private-roads': { title: 'Private roads', text: 'Paved and chip-sealed roads built for trucks and trailers.', href: '/services/#chip-sealing' },
 };

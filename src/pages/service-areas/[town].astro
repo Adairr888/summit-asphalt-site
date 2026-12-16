@@ -8,8 +8,8 @@ export function getStaticPaths() {
 
 const { t } = Astro.props as { t: Town };
 const others = towns.filter((x) => x.slug !== t.slug && x.region === t.region);
-const title = `Asphalt Paving in ${t.name}, OR | Driveways, Chip Seal and Seal Coating | Summit Asphalt`;
-const description = `Asphalt paving, chip seal, seal coating, crack filling and gravel in ${t.name}, Oregon and nearby ${t.nearby.slice(0, 3).join(', ')}. Licensed and insured, CCB #257661. Free on-site estimates.`;
+const title = `Asphalt Paving in ${t.name}, OR | Summit Asphalt`;
+const description = `Asphalt paving, chip seal and seal coating in ${t.name}, OR and nearby ${t.nearby.slice(0, 2).join(' and ')}. Licensed and insured. Free on-site estimates.`;
 const localSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -20,6 +20,7 @@ const localSchema = {
 ---
 <Base title={title} description={description} image={`/images/${t.hero}.webp`}>
   <script type="application/ld+json" set:html={JSON.stringify(localSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://summit-asphalt.com/' }, { '@type': 'ListItem', position: 2, name: 'Service areas', item: 'https://summit-asphalt.com/service-areas/' }, { '@type': 'ListItem', position: 3, name: t.name, item: `https://summit-asphalt.com/service-areas/${t.slug}/` } ] })} />
 
   <section class="town-hero">
     <img src={`/images/${t.hero}.webp`} alt={t.heroAlt} fetchpriority="high" />
@@ -28,7 +29,7 @@ const localSchema = {
       <h1>Asphalt paving in {t.name}, Oregon</h1>
       <p class="town-sub">Driveways, chip seal, seal coating and repairs for homes, ranches and businesses in {t.name} and nearby towns.</p>
       <div class="btn-row">
-        <a class="btn btn-clay" href="/contact">Get a free estimate</a>
+        <a class="btn btn-clay" href="/contact/">Get a free estimate</a>
         <a class="btn btn-ghost" href="tel:5412460739">541-246-0739</a>
       </div>
       <p class="town-proof">★★★★★ 30+ five-star reviews · 200+ jobs completed · CCB #257661</p>
@@ -50,7 +51,7 @@ const localSchema = {
           <li><b>One clear written price.</b> No hidden fees.</li>
           <li><b>Built and backed.</b> Most jobs done in a day, with a workmanship warranty.</li>
         </ol>
-        <a class="btn btn-clay" href="/quiz" style="width:100%">Take the 60-second quiz</a>
+        <a class="btn btn-clay" href="/quiz/" style="width:100%">Take the 60-second quiz</a>
       </div>
     </div>
   </section>
@@ -104,7 +105,7 @@ const localSchema = {
         <p>We reach out within 48 hours to book your free on-site visit.</p>
       </div>
       <div class="btn-row">
-        <a class="btn btn-bark" href="/contact">Request an estimate</a>
+        <a class="btn btn-bark" href="/contact/">Request an estimate</a>
         <a class="btn btn-ghost" href="sms:5412460739">Text 541-246-0739</a>
       </div>
     </div>

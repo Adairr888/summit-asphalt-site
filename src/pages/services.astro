@@ -47,10 +47,13 @@ const faqs = [
   ['Chip seal or asphalt for my driveway?', 'Chip seal costs less and works well for long rural drives. Asphalt gives a smoother finish and suits more traffic. We’ll walk your property and tell you straight which makes sense.'],
   ['When is the best time to pave in Oregon?', 'Warm, dry weather from late spring through early fall is ideal for paving. Grading, gravel and base work can often be done year-round.'],
   ['Do you offer a warranty?', 'Yes. Our work is backed by a workmanship warranty. Terms are spelled out in your written agreement.'],
+  ['How do I know it is really Summit Asphalt?', 'Every Summit job starts with a written estimate showing our company name, phone number (541-246-0739) and Oregon CCB license #257661. We never go door to door selling “leftover asphalt.” If anyone claims to be Summit and you are not sure, call us to check.'],
+  ['Do you offer financing?', 'Yes. Flexible monthly payments are available through Acorn Finance, subject to credit approval. Checking your offers will not affect your credit score.'],
 ];
 ---
 <Base
-  title="Services | Summit Asphalt"
+  faq={faqs}
+  title="Paving, Chip Seal and Seal Coating Services | Summit Asphalt"
   description="Asphalt paving, chip seal, seal coating, crack filling, patching, gravel, millings and grading for Oregon homes, ranches and businesses."
 >
   <section class="page-hero">
@@ -70,7 +73,7 @@ const faqs = [
             <h2>{s.title}</h2>
             <p>{s.body}</p>
             <ul>{s.points.map((p) => <li>{p}</li>)}</ul>
-            <a class="btn btn-clay" href="/contact">Get a free estimate</a>
+            <a class="btn btn-clay" href="/contact/">Get a free estimate</a>
           </div>
         </article>
       ))}
@@ -95,7 +98,7 @@ const faqs = [
         <p>Take the 60-second quiz or give us a call.</p>
       </div>
       <div class="btn-row">
-        <a class="btn btn-bark" href="/quiz">Take the quiz</a>
+        <a class="btn btn-bark" href="/quiz/">Take the quiz</a>
         <a class="btn btn-ghost" href="tel:5412460739">541-246-0739</a>
       </div>
     </div>

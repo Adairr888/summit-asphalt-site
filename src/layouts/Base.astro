@@ -5,19 +5,21 @@ interface Props {
   title: string;
   description: string;
   image?: string;
+  faq?: string[][];
 }
 
-const { title, description, image = '/images/og.jpg' } = Astro.props;
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const { title, description, image = '/images/og.jpg', faq } = Astro.props;
+const rawPath = Astro.url.pathname;
+const path = rawPath.endsWith('/') || rawPath.includes('.') ? rawPath : rawPath + '/';
+const canonical = new URL(path, Astro.site);
 const nav = [
-  { href: '/services', label: 'Services' },
+  { href: '/services/', label: 'Services' },
   { href: '/#work', label: 'Our work' },
   { href: '/service-areas/', label: 'Service areas' },
   { href: '/#reviews', label: 'Reviews' },
   { href: '/#financing', label: 'Financing' },
-  { href: '/about', label: 'About' },
-  { href: '/quiz', label: 'Quiz' },
+  { href: '/about/', label: 'About' },
+  { href: '/quiz/', label: 'Quiz' },
 ];
 const schema = {
   '@context': 'https://schema.org',
@@ -60,6 +62,7 @@ const schema = {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  {faq && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })} />}
   <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Summit Asphalt', alternateName: 'Summit Asphalt LLC', url: 'https://summit-asphalt.com/' })} />
 </head>
 <body>
@@ -78,7 +81,7 @@ const schema = {
       <div class="header-cta">
         <a class="header-phone" href="tel:5412460739">541-246-0739</a>
         <a class="btn btn-outline-light" href="sms:5412460739">Text us</a>
-        <a class="btn btn-clay" href="/contact">Free estimate</a>
+        <a class="btn btn-clay" href="/contact/">Free estimate</a>
         <button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu">☰</button>
       </div>
     </div>
@@ -100,12 +103,12 @@ const schema = {
         <div>
           <h3>Services</h3>
           <ul>
-            <li><a href="/services#paving">Asphalt paving</a></li>
-            <li><a href="/services#chip-sealing">Chip seal</a></li>
-            <li><a href="/services#seal-coating">Seal coating</a></li>
-            <li><a href="/services#crack-filling">Crack filling</a></li>
-            <li><a href="/services#patching">Patching and repairs</a></li>
-            <li><a href="/services#gravel-conversion">Gravel, millings and grading</a></li>
+            <li><a href="/services/#paving">Asphalt paving</a></li>
+            <li><a href="/services/#chip-sealing">Chip seal</a></li>
+            <li><a href="/services/#seal-coating">Seal coating</a></li>
+            <li><a href="/services/#crack-filling">Crack filling</a></li>
+            <li><a href="/services/#patching">Patching and repairs</a></li>
+            <li><a href="/services/#gravel-conversion">Gravel, millings and grading</a></li>
           </ul>
         </div>
         <div>
@@ -122,15 +125,15 @@ const schema = {
           <h3>Get started</h3>
           <ul>
             <li><a href="/service-areas/">Service areas</a></li>
-            <li><a href="/contact">Request a free estimate</a></li>
-            <li><a href="/quiz">Take the 60-second quiz</a></li>
+            <li><a href="/contact/">Request a free estimate</a></li>
+            <li><a href="/quiz/">Take the 60-second quiz</a></li>
             <li><a href="https://www.acornfinance.com/pre-qualify/?d=G7BVP&utm_medium=web_pre_qual_link_copy_welcome" target="_blank" rel="noopener">Financing options</a></li>
           </ul>
         </div>
       </div>
       <div class="foot-legal">
         <span>© {new Date().getFullYear()} Summit Asphalt LLC. All rights reserved.</span>
-        <a href="/privacy">Privacy policy</a>
+        <a href="/privacy/">Privacy policy</a>
       </div>
     </div>
   </footer>
