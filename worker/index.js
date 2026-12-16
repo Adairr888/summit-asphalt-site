@@ -7,6 +7,11 @@ const MAX_FIELD = 2000;
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // One address for Google: send www.summit-asphalt.com to summit-asphalt.com (same path and query).
+    if (url.hostname === 'www.summit-asphalt.com') {
+      url.hostname = 'summit-asphalt.com';
+      return Response.redirect(url.toString(), 301);
+    }
     if (url.pathname === '/api/lead') {
       if (request.method !== 'POST') return json({ ok: false, error: 'Method not allowed' }, 405);
       return handleLead(request, env);
