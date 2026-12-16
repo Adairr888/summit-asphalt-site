@@ -4,3 +4,5 @@
 /get-a-quote /contact 301
 /quote /contact 301
 /sitemap-index.xml /sitemap.xml 301
+/service-areas/springfield /service-areas/eugene/ 301
+/service-areas/springfield/ /service-areas/eugene/ 301

@@ -3,7 +3,7 @@ export type Review = { text: string; name: string; town: string };
 export type Town = {
   slug: string;
   name: string;
-  region: 'Willamette Valley' | 'Central Oregon' | 'Southern Oregon';
+  region: 'Western Oregon' | 'Central Oregon' | 'Southern Oregon';
   nearby: string[];
   hero: string; // image name in /public/images (webp)
   heroAlt: string;
@@ -22,25 +22,16 @@ const R = {
 
 export const towns: Town[] = [
   {
-    slug: 'eugene', name: 'Eugene', region: 'Willamette Valley',
+    slug: 'eugene', name: 'Eugene', region: 'Western Oregon',
     nearby: ['Springfield', 'Pleasant Hill', 'Creswell', 'Junction City', 'Veneta', 'Coburg', 'Lowell'],
     hero: 'hero-ranch', heroAlt: 'Freshly paved ranch entrance in Eugene with a white fence',
-    intro: 'Eugene is home turf for Summit. Our base is just down the road in Pleasant Hill, so we cover Eugene neighborhoods, the south hills, River Road, Santa Clara and the farm and acreage properties out toward Coburg and Veneta.',
+    intro: 'Eugene and Springfield are home turf for Summit. Our base is just down the road in Pleasant Hill, so we cover Eugene neighborhoods, the south hills, River Road and Santa Clara, Springfield from Thurston to Gateway, and the farm and acreage properties out toward Coburg, Veneta, Marcola and Jasper.',
     climate: 'Months of Willamette Valley rain are what break down Eugene driveways: water gets under the asphalt, the base softens and cracks turn into potholes. We build every job on a compacted base with the grade set so water runs off, then keep it sealed with crack filling and seal coating.',
     popular: ['paving', 'seal-coating', 'crack-filling', 'gravel-conversion'],
     review: R.allen,
   },
   {
-    slug: 'springfield', name: 'Springfield', region: 'Willamette Valley',
-    nearby: ['Eugene', 'Pleasant Hill', 'Thurston', 'Marcola', 'Jasper', 'Lowell'],
-    hero: 'seal', heroAlt: 'Summit crew seal coating a Springfield-area driveway',
-    intro: 'From Thurston and Gateway to the rural roads out toward Marcola and Jasper, Summit paves, repairs and maintains driveways, lots and private roads all over Springfield.',
-    climate: 'Older Springfield driveways often just need help before they need replacing. Crack filling, patching the soft spots and a fresh seal coat can add years of life for a fraction of the cost of new asphalt, and we will tell you straight which one your driveway needs.',
-    popular: ['seal-coating', 'patching', 'paving', 'crack-filling'],
-    review: R.kimberly,
-  },
-  {
-    slug: 'salem', name: 'Salem', region: 'Willamette Valley',
+    slug: 'salem', name: 'Salem', region: 'Western Oregon',
     nearby: ['Keizer', 'Turner', 'Stayton', 'Silverton', 'Independence', 'Monmouth', 'Dallas'],
     hero: 'paver1', heroAlt: 'Summit crew paving with a paver fed by a dump truck',
     intro: 'Summit covers Salem, Keizer and the farm country around them, from new residential driveways to commercial lots and long private roads out toward Silverton, Stayton and the Polk County hills.',
@@ -48,7 +39,7 @@ export const towns: Town[] = [
     popular: ['paving', 'commercial', 'seal-coating', 'gravel-conversion'],
   },
   {
-    slug: 'corvallis', name: 'Corvallis', region: 'Willamette Valley',
+    slug: 'corvallis', name: 'Corvallis', region: 'Western Oregon',
     nearby: ['Albany', 'Philomath', 'Monroe', 'Adair Village', 'Lebanon', 'Tangent'],
     hero: 'new-home', heroAlt: 'New asphalt driveway in front of a newly built home',
     intro: 'Summit paves and maintains driveways, parking areas and private roads in Corvallis, Albany and the rural properties around Philomath, Monroe and Lebanon.',
@@ -74,7 +65,7 @@ export const towns: Town[] = [
     review: R.amy,
   },
   {
-    slug: 'roseburg', name: 'Roseburg', region: 'Southern Oregon',
+    slug: 'roseburg', name: 'Roseburg', region: 'Western Oregon',
     nearby: ['Winston', 'Sutherlin', 'Green', 'Myrtle Creek', 'Oakland', 'Glide'],
     hero: 'valley-2', heroAlt: 'Long paved rural driveway near Roseburg',
     intro: 'Summit paves rural driveways, hillside drives and private roads across Roseburg and the Umpqua Valley, out to Winston, Sutherlin, Green and Glide.',
