@@ -13,7 +13,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const nav = [
   { href: '/services', label: 'Services' },
   { href: '/#work', label: 'Our work' },
-  { href: '/#areas', label: 'Service areas' },
+  { href: '/service-areas/', label: 'Service areas' },
   { href: '/#reviews', label: 'Reviews' },
   { href: '/#financing', label: 'Financing' },
   { href: '/about', label: 'About' },
@@ -121,6 +121,7 @@ const schema = {
         <div>
           <h3>Get started</h3>
           <ul>
+            <li><a href="/service-areas/">Service areas</a></li>
             <li><a href="/contact">Request a free estimate</a></li>
             <li><a href="/quiz">Take the 60-second quiz</a></li>
             <li><a href="https://www.acornfinance.com/pre-qualify/?d=G7BVP&utm_medium=web_pre_qual_link_copy_welcome" target="_blank" rel="noopener">Financing options</a></li>

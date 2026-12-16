@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
+import { towns } from '../data/towns';
 
-const pages = ['/', '/services/', '/about/', '/contact/', '/quiz/', '/privacy/'];
+const pages = ['/', '/services/', '/service-areas/', ...towns.map((t) => `/service-areas/${t.slug}/`), '/about/', '/contact/', '/quiz/', '/privacy/'];
 
 export const GET: APIRoute = ({ site }) => {
   const base = (site ?? new URL('https://summit-asphalt.com')).toString().replace(/\/$/, '');

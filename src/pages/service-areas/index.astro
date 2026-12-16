@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import { towns } from '../../data/towns';
+
+const regions = ['Willamette Valley', 'Central Oregon', 'Southern Oregon'] as const;
+---
+<Base
+  title="Service Areas | Paving in Central and Western Oregon | Summit Asphalt"
+  description="Summit Asphalt paves driveways, private roads and lots across Central and Western Oregon: Eugene, Springfield, Salem, Corvallis, Bend, Redmond, Roseburg, Medford and more."
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Service areas</p>
+      <h1>Paving across Central and Western Oregon</h1>
+      <p>Based in Pleasant Hill. Free on-site estimates in these towns and the country roads between them.</p>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="wrap" style="display:grid;gap:48px">
+      {regions.map((r) => (
+        <div>
+          <h2 class="section-title" style="font-size:32px">{r}</h2>
+          <div class="town-services" style="margin-top:20px">
+            {towns.filter((t) => t.region === r).map((t) => (
+              <a href={`/service-areas/${t.slug}/`} class="town-tile">
+                <img src={`/images/${t.hero}.webp`} alt="" loading="lazy" />
+                <div><h3>{t.name}</h3><p>Also {t.nearby.slice(0, 3).join(', ')}</p></div>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+      <div>
+        <h2 class="section-title" style="font-size:32px">Oregon Coast</h2>
+        <p class="lede" style="margin:10px 0 0">Newport, Florence, Coos Bay, Lincoln City and more. <a href="/contact" style="color:#a4552b;font-weight:600">Ask about your project</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
